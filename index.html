@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El traje nuevo del emperador</title>
+
+<style>
+h1 {
+    color: black;
+    background-color: rgba(255,255,255,0.7);
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("Fondo.jpg");
+    background-size: cover;        /* que cubra toda la pantalla */
+    background-position: center;   /* centrada */
+    background-repeat: no-repeat;
+    background-attachment: fixed;  /* que no se mueva al hacer scroll */
+
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.personajes {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+img {
+    width: 180px;
+    transition: transform 0.2s;
+}
+
+/* Animación cuando habla */
+.hablando {
+    animation: sacudir 0.3s infinite;
+}
+
+@keyframes sacudir {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+button {
+    margin-top: 40px;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>El traje nuevo del emperador</h1>
+
+<div class="personajes">
+    <img id="Narrador" src="Narrador.png">
+    <img id="Emperador" src="Emperador.png">
+    <img id="Tejedor" src="Tejedor.png">
+    <img id="Kid" src="Kid.png">
+</div>
+
+<br>
+<button onclick="iniciarHistoria()">Iniciar Historia</button>
+
+<audio id="audio"></audio>
+
+<script>
+
+const dialogos = [
+
+{ archivo: "Narrador 1.mp3", personaje: "Narrador" },
+{ archivo: "Narrador 2.mp3", personaje: "Narrador" },
+
+{ archivo: "Emperador 1.mp3", personaje: "Emperador" },
+{ archivo: "Tejedor 1.mp3", personaje: "Tejedor" },
+{ archivo: "Tejedor 2.mp3", personaje: "Tejedor" },
+{ archivo: "Emperador 2.mp3", personaje: "Emperador" },
+
+{ archivo: "Narrador 3.mp3", personaje: "Narrador" },
+{ archivo: "Narrador 4.mp3", personaje: "Narrador" },
+{ archivo: "Narrador 5.mp3", personaje: "Narrador" },
+
+{ archivo: "Emperador 3.mp3", personaje: "Emperador" },
+
+{ archivo: "Narrador 6.mp3", personaje: "Narrador" },
+{ archivo: "Narrador 7.mp3", personaje: "Narrador" },
+{ archivo: "Narrador 8.mp3", personaje: "Narrador" },
+
+{ archivo: "Emperador 4.mp3", personaje: "Emperador" },
+
+{ archivo: "Narrador 9.mp3", personaje: "Narrador" },
+{ archivo: "Narrador 10.mp3", personaje: "Narrador" },
+
+{ archivo: "Tejedor 3.mp3", personaje: "Tejedor" },
+{ archivo: "Tejedor 4.mp3", personaje: "Tejedor" },
+{ archivo: "Tejedor 5.mp3", personaje: "Tejedor" },
+
+{ archivo: "Emperador 5.mp3", personaje: "Emperador" },
+{ archivo: "Emperador 6.mp3", personaje: "Emperador" },
+
+{ archivo: "Narrador 11.mp3", personaje: "Narrador" },
+{ archivo: "Narrador 12.mp3", personaje: "Narrador" },
+
+{ archivo: "Kid 1.mp3", personaje: "Kid" },
+
+{ archivo: "Narrador 13.mp3", personaje: "Narrador" }
+
+];
+
+let indice = 0;
+const audio = document.getElementById("audio");
+
+function iniciarHistoria() {
+    reproducir();
+}
+
+function reproducir() {
+
+    // quitar animación a todos
+    document.querySelectorAll("img").forEach(img => {
+        img.classList.remove("hablando");
+    });
+
+    if (indice < dialogos.length) {
+
+        const actual = dialogos[indice];
+
+        audio.src = actual.archivo;
+
+        document.getElementById(actual.personaje)
+                .classList.add("hablando");
+
+        audio.play();
+    }
+}
+
+audio.addEventListener("ended", () => {
+    indice++;
+    reproducir();
+});
+
+</script>
+
+</body>
+</html>
